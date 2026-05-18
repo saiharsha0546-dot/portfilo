@@ -404,14 +404,12 @@ const Home: React.FC = () => {
     <>
       {/* NATIVE SYSTEM CURSOR RESTORED */}
       
-      {/* 2. NEON SCANNERS & NOISE OVERLAY */}
-      <div className="grid-background" />
-      <div className="glow-overlay" />
-      <div className="noise-overlay" />
-      <div className="scanlines" />
-
-      {/* 3. AUDIO-ACTIVE DRIFT CANVAS */}
-      <AmbientCanvas />
+      {/* LUXURY FLUID GRADIENT BACKGROUND */}
+      <div className="luxury-gradient-bg">
+        <div className="orb orb-1"></div>
+        <div className="orb orb-2"></div>
+        <div className="orb orb-3"></div>
+      </div>
 
       {/* ==========================================
           CINEMATIC BOOT INTRO SEQUENCE
@@ -600,7 +598,7 @@ const Home: React.FC = () => {
             <section id="skills" className="skills-section">
               <div className="section-header">
                 <span className="section-tag">Capabilities Spectrum</span>
-                <h2 className="section-title">Technology Arsenal</h2>
+                <h2 className="section-title">Technology Stack</h2>
               </div>
 
               {/* Skills Tab Navigation */}
@@ -745,7 +743,7 @@ const Home: React.FC = () => {
             <section id="vault" className="vault-section">
               <div className="section-header">
                 <span className="section-tag">Security Clearances</span>
-                <h2 className="section-title">Credentials Vault</h2>
+                <h2 className="section-title">Certifications</h2>
               </div>
 
               <div className="vault-cards">
