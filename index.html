@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harsha Vardhan Nandyala</title>
-<meta name="claude:search" content="A personal cyber security portfolio website in a black studio style with large thin type, a pill navigation bar, a live terminal that types out a security scan, counting figures, a scrolling skills marquee, CVE and Hall of Fame recognition with letters from NASA, LG and Thunder Client, project case studies in rounded light cards, grouped skills, education and contact. Similar to a premium agency or security researcher resume site, with scroll reveals, parallax and tilting cards.">
+<meta name="claude:search" content="A personal cyber security portfolio website in a black studio style with large thin type, a pill navigation bar, a live terminal that types out a security scan, counting figures, a scrolling skills marquee, CVE and Hall of Fame recognition with letters from NASA, LG and Thunder Client, project case studies in rounded light cards, grouped skills, education and contact. Similar to a premium agency or security researcher resume site, with an animated network background, typing badge, staggered rise-in, scroll reveals, parallax, a custom cursor and tilting cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#000;--s1:#0d0d0d;--s2:#141414;--s3:#1c1c1c;--ink:#f4f4f2;--ink2:rgba(244,244,242,.74);--mute:rgba(244,244,242,.45);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.16);--red:#fb2629;--paper:#eeeeec;--paper2:#e4e4e1;--pink:#0b0b0b;--pmute:rgba(11,11,11,.55);--pline:rgba(11,11,11,.1);--ease:cubic-bezier(.22,1,.36,1);--maxw:1344px;--pad:max(48px,5vw)}
 @media(max-width:720px){:root{--pad:20px}}
@@ -195,6 +195,39 @@ footer{padding:28px var(--pad) 40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:28px}
 footer a{text-decoration:none}
 
+
+/* ---- animation pack ---- */
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.6s var(--ease)}
+#net.on{opacity:1}
+.hero::after{content:"";position:absolute;left:50%;top:38%;width:min(900px,90vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(251,38,41,.16),rgba(251,38,41,.04) 45%,transparent 70%);animation:breathe 7s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{scale:1.12;opacity:.7}}
+.hx>*{animation:rise 1.2s var(--ease) both;animation-delay:calc(var(--k,0)*110ms + 150ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.hero h1{background:linear-gradient(100deg,var(--ink) 42%,#ff8a7a 50%,var(--ink) 58%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s var(--ease) both,sheen 6s 2.4s ease-in-out infinite;animation-delay:calc(var(--k,0)*110ms + 150ms),2.4s}
+@keyframes sheen{0%{background-position:100% 0}40%,100%{background-position:0% 0}}
+.typed{border-right:1.5px solid var(--red);padding-right:3px;animation:caret 1s steps(2) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.btn svg,.cta svg{transition:transform .4s var(--ease)}
+.btn:hover svg,.cta:hover svg{transform:translate(3px,-3px)}
+.btn.w::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.8) 50%,transparent 65%);transform:translateX(-120%);animation:shine2 5s 2.5s infinite;pointer-events:none}
+.btn.w{position:relative;overflow:hidden}
+@keyframes shine2{25%,100%{transform:translateX(120%)}}
+.light{transform:scale(var(--ls,1));transform-origin:50% 0;will-change:transform}
+.chips span{transition:transform .3s var(--ease),background .3s,border-color .3s}
+.chips span:hover{transform:translateY(-3px);background:#fff;border-color:rgba(11,11,11,.25)}
+.js .chips span{opacity:0;transform:translateY(12px)}
+.js .in .chips span,.js .chips.in span{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--ci)*40ms + .2s)}
+.mini b,.stats b{font-variant-numeric:tabular-nums}
+.stats div{position:relative;overflow:hidden}
+.stats div::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .3s}
+.stats div.in::after{transform:scaleX(1)}
+#cur,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:50;border-radius:50%;opacity:0;transition:opacity .3s}
+#cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red)}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(251,38,41,.6);transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s}
+#ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(251,38,41,.08)}
+body.cur-on #cur,body.cur-on #ring{opacity:1}
+@media(prefers-reduced-motion:reduce){.hx>*,.hero h1{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}.hero::after{animation:none}.light{transform:none!important}.js .chips span{opacity:1!important;transform:none!important}#cur,#ring{display:none}}
 /* reveal + interaction */
 .js .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
@@ -210,7 +243,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 </style>
 </head>
 <body>
-<div id="prog"></div>
+<div id="prog"></div><div id="cur"></div><div id="ring"></div>
 
 <nav>
   <div class="wrap">
@@ -228,18 +261,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 </nav>
 
 <header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
   <div class="hx">
-    <div class="badge"><span class="mark">HV</span><span>I find the bugs others miss.</span></div>
-    <div class="eye"><span class="dot"></span>&nbsp; Cyber security researcher · Hyderabad, India</div>
-    <h1>Harsha Vardhan Nandyala</h1>
-    <p class="lead">Two CVEs, letters from NASA, LG and Thunder Client, and Hall of Fame credits from WHO and CERT-In.</p>
-    <p class="sub">I break web apps, APIs and Android apps, report what I find responsibly, and build tools that catch attacks as they happen.</p>
-    <div class="btns">
+    <div class="badge" style="--k:0"><span class="mark">HV</span><span><span id="typed" class="typed">I find the bugs others miss.</span></span></div>
+    <div class="eye" style="--k:1"><span class="dot"></span>&nbsp; Cyber security researcher · Hyderabad, India</div>
+    <h1 style="--k:2">Harsha Vardhan Nandyala</h1>
+    <p class="lead" style="--k:3">Two CVEs, letters from NASA, LG and Thunder Client, and Hall of Fame credits from WHO and CERT-In.</p>
+    <p class="sub" style="--k:4">I break web apps, APIs and Android apps, report what I find responsibly, and build tools that catch attacks as they happen.</p>
+    <div class="btns" style="--k:5">
       <a class="btn w" href="#recognition"><span class="mark">HV</span>See my findings</a>
       <a class="btn" href="https://www.linkedin.com/in/harsha-vardhan-nandyala-353791321/">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a class="btn" href="https://github.com/saiharsha0546-dot">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
-    <div class="tagline">Break it before they do</div>
+    <div class="tagline" style="--k:6">Break it before they <span class="serif" style="font-size:1.5em;letter-spacing:0;text-transform:none">do.</span></div>
   </div>
 </header>
 
@@ -283,7 +317,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
   <div class="wrap about">
     <div><h2>About</h2></div>
     <div>
-      <p class="big">I'm a Computer Science <em>(Cyber Security)</em> student who breaks web apps, APIs and Android apps — <em>then reports what I find, responsibly.</em></p>
+      <p class="big">I'm a Computer Science <span class="serif" style="color:var(--ink)">Cyber Security</span> student who breaks web apps, APIs and Android apps — <em>then reports what I find, responsibly.</em></p>
       <p class="t">My research has earned two accepted CVEs, a Letter of Recognition from NASA, Letters of Appreciation from LG and Thunder Client (with a 1-year free subscription), and Hall of Fame recognition from WHO, Grafana, 4LeggedIT, Tolvyn and CERT-In (Govt. of India). I've reported account takeovers, IDOR flaws and exposed billing data, including findings rewarded in a private bug bounty program.</p>
       <p class="t">I also build defensive tools: a machine-learning phishing and forensics engine, and a Linux log monitor that blocks attackers automatically. I keep sharp with hands-on labs and CTFs, where I rank in the top 4% on TryHackMe.</p>
       <div class="facts">
@@ -338,7 +372,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
   <div class="wrap">
     <div>
       <div class="eye" style="margin-bottom:24px"><span class="dot"></span>&nbsp; Available for research &amp; roles</div>
-      <h2>Let's talk security.</h2>
+      <h2>Let's talk <span class="serif">security.</span></h2>
       <div class="mail"><span>saiharsha0546@gmail.com</span><button class="copy" id="cp" type="button">Copy email</button></div>
       <div class="btns">
         <a class="btn w" href="mailto:saiharsha0546@gmail.com"><span class="mark">HV</span>Send an email</a>
@@ -404,8 +438,8 @@ $('yr').textContent=new Date().getFullYear();
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('saiharsha0546@gmail.com');$('cp').textContent='Copied ✓'}catch{$('cp').textContent='Select & copy'}});
 
 /* name decrypt */
-if(!still){const h1=document.querySelector('.hero h1');const full=h1.textContent;const gl='ABCDEFGHJKLMNPRSTUVXYZ0123456789#$%&';let f=0;const T=38;
-  const go=()=>{f++;h1.textContent=[...full].map((c,i)=>c===' '||i<(f/T)*full.length?c:gl[Math.floor(Math.random()*gl.length)]).join('');if(f<T)requestAnimationFrame(go);else h1.textContent=full};go()}
+if(!still)setTimeout(()=>{const h1=document.querySelector('.hero h1');const full=h1.textContent;const gl='ABCDEFGHJKLMNPRSTUVXYZ0123456789#$%&';let f=0;const T=38;
+  const go=()=>{f++;h1.textContent=[...full].map((c,i)=>c===' '||i<(f/T)*full.length?c:gl[Math.floor(Math.random()*gl.length)]).join('');if(f<T)requestAnimationFrame(go);else h1.textContent=full};go()},350);
 
 /* scroll */
 const nav=document.querySelector('nav');const prog=$('prog');
@@ -428,7 +462,7 @@ const frameFn=()=>{raf=0;const y=scrollY,vh=innerHeight,h=document.documentEleme
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frameFn)},{passive:true});addEventListener('resize',frameFn);frameFn();
 
 /* reveals */
-document.querySelectorAll('h2').forEach(h=>{h.classList.add('sp');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ')});
+document.querySelectorAll('h2').forEach(h=>{h.classList.add('sp');let i=0;const out=[];h.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))out.push(' ');else out.push(`<span class="w" style="--i:${i++}">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`)})}else{n.classList.add('w');n.style.setProperty('--i',i++);out.push(n.outerHTML)}});h.innerHTML=out.join('')});
 const mark=(sel,step=.08)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',((i%6)*step)+'s')});
 mark('.about .big,.about p.t,.facts');mark('.job',.12);mark('.cve',.12);mark('.hof>div',.05);mark('.projs>.outer',.12);
 mark('.skills>.card',.08);mark('.edu>.card',.12);mark('.contact .wrap>div:first-child,.info',.15);mark('.stats div',.1);mark('.frame');
@@ -436,7 +470,8 @@ const done=new WeakSet();
 const count=b=>{if(done.has(b)||still)return;done.add(b);const n=+b.dataset.n,fx=+(b.dataset.f||0),p=b.dataset.p||'',sx=b.dataset.s||'';const t0=performance.now();
   const st=t=>{const q=Math.min(1,(t-t0)/1600),e=1-(1-q)**3;b.textContent=p+(n*e).toFixed(fx)+sx;if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv,h2.sp').forEach(el=>io.observe(el));
+document.querySelectorAll('.chips').forEach(c=>{[...c.children].forEach((x,j)=>x.style.setProperty('--ci',j));c.classList.add('ck')});
+document.querySelectorAll('.rv,h2.sp,.chips').forEach(el=>io.observe(el));
 
 /* pointer */
 if(fine&&!still){
@@ -452,6 +487,41 @@ if(fine&&!still){
     b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.2}px)`});
     b.addEventListener('pointerleave',()=>{b.style.transform=''})});
 }
+
+/* typed badge */
+{const el=$('typed');const lines=['I find the bugs others miss.','Two CVEs and counting.','NASA, LG & Thunder Client letters.','Break it before they do.'];
+ if(!still){let li=0,ci=lines[0].length,del=true,wait=2200;
+  const tick=()=>{const L=lines[li];if(wait>0){wait-=60;return setTimeout(tick,60)}
+   if(del){ci--;el.textContent=L.slice(0,ci);if(ci<=0){del=false;li=(li+1)%lines.length}}
+   else{const N=lines[li];ci++;el.textContent=N.slice(0,ci);if(ci>=N.length){del=true;wait=2200}}
+   setTimeout(tick,del?28:55)};setTimeout(tick,1800)}}
+
+/* light panels scale in */
+{const panels=[...document.querySelectorAll('.light')];let pr=0;
+ const upd=()=>{pr=0;if(still)return;const vh=innerHeight;panels.forEach(p=>{const t=p.getBoundingClientRect().top;const q=Math.max(0,Math.min(1,(vh-t)/(vh*.6)));p.style.setProperty('--ls',(.94+.06*q).toFixed(4))})};
+ addEventListener('scroll',()=>{if(!pr)pr=requestAnimationFrame(upd)},{passive:true});upd()}
+
+/* network canvas */
+{const cv=$('net'),hero=document.querySelector('.hero'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,pts=[],mx=-999,my=-999,run=true,raf2=0;
+ const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(90,W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.6,hot:Math.random()<.12}))};
+ const draw=()=>{ctx.clearRect(0,0,W,H);const D=130;
+  for(const p of pts){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<140&&d>0){p.x+=dx/d*1.2;p.y+=dy/d*1.2}}}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<D){const hot=a.hot||b.hot;ctx.strokeStyle=hot?`rgba(251,38,41,${(1-d/D)*.45})`:`rgba(244,244,242,${(1-d/D)*.12})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+  for(const p of pts){ctx.fillStyle=p.hot?'#fb2629':'rgba(244,244,242,.5)';ctx.beginPath();ctx.arc(p.x,p.y,p.hot?p.r+1:p.r,0,7);ctx.fill()}
+  if(run&&!still)raf2=requestAnimationFrame(draw)};
+ const ro2=new ResizeObserver(()=>{size();if(still)draw()});ro2.observe(hero);size();
+ const io2=new IntersectionObserver(es=>{run=es[0].isIntersecting;cancelAnimationFrame(raf2);if(run&&!still)draw()});io2.observe(hero);
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener('pointerleave',()=>{mx=my=-999});
+ draw();requestAnimationFrame(()=>cv.classList.add('on'))}
+
+/* custom cursor */
+if(fine&&!still){const c=$('cur'),g=$('ring');let x=0,y=0,gx=0,gy=0,on=false;
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!on){on=true;gx=x;gy=y;document.body.classList.add('cur-on');loop()}c.style.transform=`translate(${x}px,${y}px)`});
+ document.addEventListener('pointerleave',()=>{document.body.classList.remove('cur-on');on=false});
+ const loop=()=>{gx+=(x-gx)*.18;gy+=(y-gy)*.18;g.style.transform=`translate(${gx}px,${gy}px)`;if(on)requestAnimationFrame(loop)};
+ document.addEventListener('pointerover',e=>g.classList.toggle('big',!!e.target.closest('a,button,.tilt,.cve')))}
 }
 </script>
 </body>
